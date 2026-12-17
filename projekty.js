@@ -95,7 +95,7 @@ window.PROJEKTY = [
   {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-morawicki-1.jpg", full:"photos/foto-morawicki-1.jpg", r:1.5509, hideInWork:true},
   {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-morawicki-3.jpg", full:"photos/foto-morawicki-3.jpg", r:1.5, hideInWork:true},
   {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-kwiatkowski-1014.jpg", full:"photos/foto-kwiatkowski-1014.jpg", r:0.7929, hideInWork:true},
-  {cat:"kampanie",  type:"video", artist:"HFPC", title:"Dołóż swoje 1,5%", thumb:"thumbs/hfpc.jpg", r:9/16, video:"https://vimeo.com/1234374660"},
+  {cat:"kampanie",  type:"video", artist:"HFPC", title:"Dołóż swoje 1,5%", thumb:"thumbs/hfpc.jpg", r:9/16, video:"https://filedn.eu/liFl4DsfQDlb6Ula1NCBo4y/HFPC-film1-9x16.mp4"},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-01.jpg", full:"photos/zodrak-01.jpg", r:0.7822},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-02.jpg", full:"photos/zodrak-02.jpg", r:0.7994},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-03.jpg", full:"photos/zodrak-03.jpg", r:1.2683},

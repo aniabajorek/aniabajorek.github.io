@@ -159,9 +159,12 @@ addEventListener("resize", () => layout());
 
 const lb = document.getElementById("lb"), media = document.getElementById("lb-media"), link = document.getElementById("lb-link"), ti = document.getElementById("lb-ti");
 let cur = 0;
+// proporcje filmów z Vimeo (szerokość/wysokość), żeby okno odtwarzacza pasowało do filmu, a nie do kafelka
+const VR = {"138330201":2.3407,"170956086":1.7778,"207103421":1.9722,"216638705":1.7778,"216643815":2.6962,"231055932":1.775,"231082670":2.3933,"236055157":1.7778,"255361025":1.7778,"279985952":1.7778,"285997322":1.7778,"286002671":1.7778,"292939176":1.7778,"317053881":1.7778,"369581893":2.3933,"864430621":1.775,"884371989":1.775,"956997255":1.775,"957047481":1.775,"1058548819":1.775,"1066294436":1.775,"1077943093":1.775,"1234369406":0.5634,"1234371884":0.5634,"1234374660":0.5634,"1234375431":0.5634};
 const show = i => {
   cur = i; const it = items[i], u = it.video || "";
-  media.style.aspectRatio = it.r < 1 ? it.r : 16/9; media.style.width = it.r < 1 ? "min(100%, calc(80vh * " + it.r + "))" : ""; media.style.margin = "0 auto";
+  const rr = (vmId(u) && VR[vmId(u)]) || (it.r < 1 ? it.r : 16/9);
+  media.style.aspectRatio = rr; media.style.width = rr < 1.7 ? "min(100%, calc(80vh * " + rr + "))" : ""; media.style.margin = "0 auto";
   ti.innerHTML = `<b>${esc(it.artist)}</b> — ${esc(it.title).replace(/\n/g, " ")} <span>${esc(it.note || "")}</span>`;
   media.innerHTML = ""; link.hidden = !u; link.href = u || "#";
   if (ytId(u) || vmId(u)) {
