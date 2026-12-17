@@ -1,0 +1,191 @@
+{
+const items = window.PROJEKTY || [];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ytId = u => { const m = String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/); return m ? m[1] : null; };
+const vmId = u => { const m = String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/); return m ? m[1] : null; };
+const isFile = u => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u) || /filedn\.|pcloud/i.test(u);
+
+const mas = document.getElementById("mas");
+const ART = window.ART || [];
+const ART_TBC = true; // art: na razie "coming soon" zamiast projektów (zmień na false, żeby pokazać projekty)
+const ptile = p => `<button class="t proj" data-p="${esc(p.id)}" aria-label="${esc(p.title)}"><span class="pi" style="aspect-ratio:${+p.r || 0.8}"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><span class="pc">${esc(p.title)}<span>${esc(p.year || "")}</span></span></button>`;
+const tile = (it, i, r) => `<button class="t" data-i="${i}" style="aspect-ratio:${+(r || it.r)}" aria-label="${esc(it.artist)}, ${esc(it.title.replace(/\n/g, " "))}" ${editing ? 'draggable="true"' : ''}>
+  <span class="num">${order.indexOf(i) + 1}</span><span class="mv"><span data-mv="-1" title="Earlier">←</span><span data-mv="1" title="Later">→</span><span data-wd="1" title="Full width on/off">⤢</span></span>
+  ${it.thumb ? `<img src="${esc(it.thumb)}" alt="" ${i > 5 ? 'loading="lazy"' : ''}>` : `<span class="ph">photo</span>`}
+  ${it.type === "foto" && !it.title ? "" : `<span class="ov"><b>${esc(it.title).replace(/\n/g, "<br>")}</b><span>${esc(it.artist)}${it.note ? " · " + esc(it.note) : ""}</span></span>`}
+</button>`;
+let filter = "all", cols = 0, view = "work", proj = null, editing = false;
+const KEY = "pf-layout-v1";
+const BASE = window.LAYOUT || {};
+let LOC = {}; try { LOC = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(LOC)); } catch (e) {} };
+const secKey = () => proj ? "art-" + proj : (filter === "all" ? "work" : filter);
+const tIdx = t => items.findIndex(it => it.thumb === t);
+const defWide = (it, k) => k === "work" ? !!it.wide : k.startsWith("art-") ? false : !!it.wide || (Array.isArray(it.wideIn) && it.wideIn.includes(k));
+const getOrder = k => { const src = (LOC[k] && LOC[k].order) || (BASE[k] && BASE[k].order) || []; const ids = src.map(tIdx).filter(i => i >= 0); return ids.concat(items.map((_, i) => i).filter(i => !ids.includes(i))); };
+const getWide = k => { const src = (LOC[k] && LOC[k].wide) || (BASE[k] && BASE[k].wide); return src ? new Set(src.map(tIdx).filter(i => i >= 0)) : new Set(items.map((_, i) => i).filter(i => defWide(items[i], k))); };
+const setSec = (k, order, wide) => { LOC[k] = {order: order.map(i => items[i].thumb), wide: [...wide].map(i => items[i].thumb)}; save(); };
+let order = getOrder("work"), wideSet = getWide("work");
+const layout = force => {
+  const n = innerWidth > 1000 ? 3 : innerWidth > 600 ? (filter === "foto" && view !== "art" ? 3 : 2) : 1;
+  if (!(view === "art" && !proj)) { const k = secKey(); order = getOrder(k); wideSet = getWide(k); }
+  if (n === cols && !force) return; cols = n;
+  let html = "", c = null, pend = [], wait = 0;
+  const flush = () => {
+    if (c && c.some(x => x.list.length)) {
+      const H = Math.max(...c.map(x => x.h));
+      c.forEach(x => {
+        const d = H - x.h; const v = [...x.list].reverse().find(t => t.i != null && items[t.i].type !== "foto");
+        if (v && d > 0.005 && d < 0.12) v.r = 1 / (1 / v.r + d);
+      });
+      html += `<div class="blk">${c.map(x => `<div class="col">${x.list.map(t => tile(items[t.i], t.i, t.r)).join("")}</div>`).join("")}</div>`;
+    }
+    c = Array.from({length: n}, () => ({h: 0, list: []}));
+  };
+  const even = () => { const hs = c.map(x => x.h); return Math.max(...hs) - Math.min(...hs) < 0.45; };
+  const putWide = () => { wait = 0; while (pend.length) { flush(); const i = pend.shift(); html += tile(items[i], i).replace('class="t"', 'class="t full"'); } };
+  flush();
+  const isWide = it => wideSet.has(items.indexOf(it));
+  if (view === "art" && !proj) {
+    if (ART_TBC) { mas.innerHTML = '<p class="tbc">coming soon</p>'; return; }
+    flush();
+    ART.forEach(p => { const k = c.reduce((m, x, j) => x.h < c[m].h ? j : m, 0); c[k].list.push({p}); c[k].h += 1 / (+p.r || 0.8) + 0.12; });
+    html += `<div class="blk">${c.map(x => `<div class="col">${x.list.map(t => ptile(t.p)).join("")}</div>`).join("")}</div>`;
+    c = null; mas.innerHTML = html || ""; if (!ART.length) mas.innerHTML = '<p style="padding:40px var(--pad);color:var(--dim)">Coming soon.</p>'; return;
+  }
+  const seq = proj ? order.filter(i => items[i].project === proj) : order;
+  const L = seq.filter(i => { const it = items[i]; if (Array.isArray(it.hideIn) && it.hideIn.includes(secKey())) return false; return proj || !(it.cat === "art" || (filter === "all" && it.hideInWork) || (filter !== "all" && it.cat !== filter && it.type !== filter)); });
+  if ((filter !== "all" || proj) && filter !== "foto" && n > 1) {
+    const nonw = L.filter(i => !isWide(items[i])), units = [], taken = new Set();
+    const PAT = n === 3 ? ["mos", "row2", "mosR", "row3", "row2"] : ["mos", "row2", "mosR", "row2"];
+    let pi = 0;
+    const next = (p, cond, k) => nonw.slice(p + 1).filter(j => !taken.has(j) && cond(items[j])).slice(0, k);
+    nonw.forEach((i, p) => {
+      if (taken.has(i)) return; taken.add(i);
+      const it = items[i];
+      if (it.r < 1) {
+        const nx = nonw.slice(p + 1).find(j => !taken.has(j));
+        if (nx != null && items[nx].r <= 1.2) { taken.add(nx); units.push({row: [i, nx]}); return; }
+        const hs = next(p, x => x.r > 1.2, 2);
+        if (hs.length === 2) { hs.forEach(j => taken.add(j)); units.push({a: i, st: hs, side: units.length % 2}); return; }
+        const vs = next(p, x => x.r < 1, n === 3 ? 2 : 1); vs.forEach(j => taken.add(j)); units.push({row: [i, ...vs]}); return;
+      }
+      const kind = PAT[pi++ % PAT.length];
+      if (kind.startsWith("mos")) { const st = next(p, x => x.r > 1.2, 2); if (st.length === 2) { st.forEach(j => taken.add(j)); units.push({a: i, st, side: kind === "mosR" ? 1 : 0}); return; } }
+      const k = kind === "row3" ? 2 : 1, more = next(p, x => x.r > 1, k); more.forEach(j => taken.add(j));
+      units.push({row: [i, ...more]});
+    });
+    const cnt = u => u.row ? u.row.length : 3;
+    const after = units.map(() => []), first = [];
+    L.forEach((i, p) => { if (!isWide(items[i])) return; const k = L.slice(0, p).filter(j => !isWide(items[j])).length; if (!k) { first.push(i); return; } let acc = 0, ui = units.findIndex(u => (acc += cnt(u)) >= k); after[ui < 0 ? units.length - 1 : ui].push(i); });
+    const W = i => tile(items[i], i).replace('class="t"', 'class="t full"');
+    const T = (i, g) => tile(items[i], i).replace('style="', `style="--r:${g};`);
+    html = first.map(W).join("") + units.map((u, ui) => {
+      let h;
+      if (u.row) h = u.row.length === 1 ? W(u.row[0]) : `<div class="jrow">${u.row.map(i => T(i, +items[i].r)).join("")}</div>`;
+      else { const H = u.st.reduce((a, j) => a + 1 / items[j].r, 0), an = T(u.a, items[u.a].r * H), st = `<div class="stk">${u.st.map(j => tile(items[j], j)).join("")}</div>`; h = `<div class="mos">${u.side ? st + an : an + st}</div>`; }
+      return h + after[ui].map(W).join("");
+    }).join("");
+    mas.innerHTML = html || '<p style="padding:40px var(--pad);color:var(--dim)">Coming soon.</p>';
+    return;
+  }
+  const used = new Set();
+  const place = (k, j) => { used.add(j); c[k].list.push({i: j, r: items[j].r}); c[k].h += 1 / items[j].r; };
+  L.forEach((i, p) => {
+    if (used.has(i)) return; const it = items[i];
+    if (isWide(it)) {
+      if (n > 1) for (let g = 0; g < 14; g++) {
+        const hs = c.map(x => x.h), mx = Math.max(...hs), k = hs.indexOf(Math.min(...hs)), d = mx - hs[k];
+        if (d < 0.15) break;
+        let best = -1, bd = 1e9;
+        for (let q = p + 1; q < L.length && q < p + 16; q++) { const j = L[q]; if (used.has(j) || isWide(items[j])) continue; const hh = 1 / items[j].r; if (hh <= d + 0.3 && Math.abs(d - hh) < bd) { bd = Math.abs(d - hh); best = j; } }
+        if (best < 0) break; place(k, best);
+      }
+      flush(); used.add(i); html += tile(it, i).replace('class="t"', 'class="t full"'); return;
+    }
+    const k = c.reduce((m, x, j) => x.h < c[m].h ? j : m, 0); place(k, i);
+  });
+  flush();
+  mas.innerHTML = html;
+  if (!mas.querySelector(".t")) mas.innerHTML = '<p style="padding:40px var(--pad);color:var(--dim)">Coming soon.</p>';
+};
+const move = (i, to) => { order.splice(order.indexOf(i), 1); order.splice(Math.max(0, Math.min(to, order.length)), 0, i); setSec(secKey(), order, wideSet); layout(true); };
+mas.addEventListener("click", e => {
+  const t = e.target.closest(".t"); if (!t) return;
+  if (t.dataset.p) { location.hash = "art-" + t.dataset.p; scrollTo(0, 0); return; }
+  const i = +t.dataset.i;
+  if (editing && e.target.closest("[data-wd]")) { wideSet.has(i) ? wideSet.delete(i) : wideSet.add(i); setSec(secKey(), order, wideSet); layout(true); return; }
+  if (editing) { const m = e.target.closest("[data-mv]"); if (m) { const vis = [...mas.querySelectorAll(".t")].map(x => +x.dataset.i).sort((a, b) => order.indexOf(a) - order.indexOf(b)); const k = vis.indexOf(i) + +m.dataset.mv; if (k >= 0 && k < vis.length) move(i, order.indexOf(vis[k])); } return; }
+  show(i);
+});
+let dragI = null;
+mas.addEventListener("dragstart", e => { const t = e.target.closest(".t"); if (!t) return; dragI = +t.dataset.i; t.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", "x"); } catch (er) {} });
+mas.addEventListener("dragend", () => { dragI = null; mas.querySelectorAll(".drag,.tgt-a,.tgt-b").forEach(x => x.classList.remove("drag", "tgt-a", "tgt-b")); });
+const side = (t, e) => { const r = t.getBoundingClientRect(); return (e.clientX - r.left) / r.width > .5 ? "a" : "b"; };
+mas.addEventListener("dragover", e => { const t = e.target.closest(".t"); if (dragI === null || !t) return; e.preventDefault(); mas.querySelectorAll(".tgt-a,.tgt-b").forEach(x => x.classList.remove("tgt-a", "tgt-b")); if (+t.dataset.i !== dragI) t.classList.add("tgt-" + side(t, e)); });
+mas.addEventListener("drop", e => { const t = e.target.closest(".t"); if (dragI === null || !t) return; e.preventDefault(); const j = +t.dataset.i; if (j === dragI) return; const after = side(t, e) === "a"; order.splice(order.indexOf(dragI), 1); order.splice(order.indexOf(j) + (after ? 1 : 0), 0, dragI); dragI = null; setSec(secKey(), order, wideSet); layout(true); });
+const setEdit = on => { editing = on; document.body.classList.toggle("edit", on); layout(true); };
+const edlink = document.getElementById("edlink");
+if (location.hash === "#edit" || window.EDIT_LINK) edlink.classList.add("show");
+edlink.addEventListener("click", () => { setEdit(true); scrollTo(0, 0); });
+document.getElementById("ed-done").addEventListener("click", () => setEdit(false));
+document.getElementById("ed-reset").addEventListener("click", () => { delete LOC[secKey()]; save(); layout(true); });
+document.getElementById("ed-copy").addEventListener("click", async e => {
+  const all = Object.assign({}, BASE, LOC);
+  const txt = "window.LAYOUT = " + JSON.stringify(all, null, 1) + ";\n";
+  try { await navigator.clipboard.writeText(txt); e.target.textContent = "Copied ✓"; } catch (er) { e.target.textContent = "Copy failed"; }
+  setTimeout(() => e.target.textContent = "Copy layout", 2000);
+});
+const route = () => {
+  const h = location.hash.slice(1);
+  proj = h.startsWith("art-") && ART.some(p => p.id === h.slice(4)) ? h.slice(4) : null;
+  view = h === "art" || proj ? "art" : "work";
+  if (view === "art" && !proj && editing) setEdit(false);
+  document.body.classList.toggle("art", view === "art");
+  document.getElementById("art-h").hidden = !(view === "art" && !proj);
+  const ph = document.getElementById("ph-head"); ph.hidden = !proj;
+  if (proj) { const p = ART.find(x => x.id === proj); ph.innerHTML = `<a href="#art">← art</a><h1>${esc(p.title)}</h1>${p.text ? `<p>${esc(p.text)}</p>` : ""}`; }
+  document.getElementById("nav-art").classList.toggle("on", view === "art");
+  document.querySelectorAll("nav .f").forEach(x => x.classList.toggle("on", view === "work" && x.dataset.f === filter));
+  layout(true);
+};
+addEventListener("hashchange", route);
+document.querySelectorAll("nav .f").forEach(b => b.addEventListener("click", () => {
+  if (view === "art") { filter = b.dataset.f; history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); return; }
+  filter = b.dataset.f; document.querySelectorAll("nav .f").forEach(x => x.classList.toggle("on", x === b)); layout(true);
+}));
+addEventListener("resize", () => layout());
+
+const lb = document.getElementById("lb"), media = document.getElementById("lb-media"), link = document.getElementById("lb-link"), ti = document.getElementById("lb-ti");
+let cur = 0;
+const show = i => {
+  cur = i; const it = items[i], u = it.video || "";
+  media.style.aspectRatio = it.r < 1 ? it.r : 16/9; media.style.width = it.r < 1 ? "min(100%, calc(80vh * " + it.r + "))" : ""; media.style.margin = "0 auto";
+  ti.innerHTML = `<b>${esc(it.artist)}</b> — ${esc(it.title).replace(/\n/g, " ")} <span>${esc(it.note || "")}</span>`;
+  media.innerHTML = ""; link.hidden = !u; link.href = u || "#";
+  if (ytId(u) || vmId(u)) {
+    const f = document.createElement("iframe");
+    f.src = ytId(u) ? "https://www.youtube.com/embed/" + ytId(u) + "?autoplay=1" : "https://player.vimeo.com/video/" + vmId(u) + "?autoplay=1";
+    f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; media.append(f);
+  } else if (it.type === "foto") {
+    if (it.thumb || it.full) { const im = document.createElement("img"); im.src = it.full || it.thumb; im.alt = it.title; media.append(im); } else { const n = document.createElement("div"); n.className = "lb-note"; n.textContent = "Photo coming soon."; media.append(n); }
+  } else if (u && isFile(u)) {
+    const v = document.createElement("video"); v.src = u; v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = it.thumb; media.append(v);
+  } else {
+    const im = document.createElement("img"); im.src = it.thumb; im.alt = ""; media.append(im);
+    const n = document.createElement("div"); n.className = "lb-note"; n.textContent = "Video coming soon."; media.append(n);
+  }
+  if (!lb.open) lb.showModal();
+};
+const vis = () => [...mas.querySelectorAll(".t")].map(t => +t.dataset.i).sort((a, b) => a - b);
+const step = d => { const v = vis(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };
+document.getElementById("lb-prev").addEventListener("click", () => step(-1));
+document.getElementById("lb-next").addEventListener("click", () => step(1));
+document.getElementById("lb-close").addEventListener("click", () => lb.close());
+lb.addEventListener("close", () => { media.innerHTML = ""; });
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+document.addEventListener("keydown", e => { if (!lb.open) return; if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+route();
+document.getElementById("y").textContent = new Date().getFullYear();
+}

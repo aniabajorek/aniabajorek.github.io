@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ania bajorek · Portfolio</title>
+<meta name="description" content="Portfolio: music videos, commercials, social campaigns, photo and art.">
+<meta property="og:image" content="thumbs/kalina.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="name" href="#">ania bajorek</a>
+  <nav aria-label="Menu">
+    <button class="f on" data-f="all" id="nav-work">work</button>
+    <button class="f" data-f="teledyski">music video</button>
+    <button class="f" data-f="reklamy">commercial</button>
+    <button class="f" data-f="kampanie">social campaign</button>
+    <button class="f" data-f="foto">photo</button>
+    <a class="pg" id="nav-art" href="#art">art</a>
+    <a href="#contact">contact</a>
+    <span class="soc">
+      <a class="ig" href="https://vimeo.com/aniabajorek" target="_blank" rel="noopener" aria-label="Vimeo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 7.4c-.1 2-1.5 4.6-4.1 7.9-2.7 3.5-5 5.2-6.9 5.2-1.2 0-2.2-1.1-3-3.3L6.4 11c-.6-2.2-1.2-3.3-1.9-3.3-.1 0-.7.3-1.6 1l-1-1.2 3-2.7c1.3-1.2 2.4-1.8 3-1.8 1.6-.2 2.6.9 2.9 3.2.4 2.5.7 4.1.8 4.7.5 2.1 1 3.1 1.5 3.1.4 0 1.1-.7 2-2.1.9-1.4 1.4-2.5 1.5-3.2.1-1.2-.3-1.8-1.5-1.8-.5 0-1 .1-1.6.3 1.1-3.5 3.1-5.2 6.1-5.1 2.2.1 3.3 1.5 3.1 4.3z"/></svg></a>
+      <a class="ig" href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </nav>
+</header>
+
+<div class="edbar" id="edbar"><p>Edit mode: drag tiles or use ← → to reorder, ⤢ for full width. Changes apply to this tab only.</p><button id="ed-copy" class="pri">Copy layout</button><button id="ed-reset">Reset</button><button id="ed-done">Done</button></div>
+<h1 class="art-h" id="art-h" hidden>art</h1>
+<div class="ph-head" id="ph-head" hidden></div>
+<main class="mas" id="mas" aria-label="Projects"></main>
+
+<footer id="contact">
+  <h2>contact</h2>
+  <p><a href="mailto:annabajorek@gmail.com">annabajorek@gmail.com</a></p>
+  <button class="edlink" id="edlink">edit layout</button>
+  <p class="wm">© <span id="y"></span> ania bajorek</p>
+</footer>
+
+<dialog id="lb" aria-label="Preview">
+  <div class="lb-media" id="lb-media"></div>
+  <div class="lb-bar">
+    <div class="lb-ti" id="lb-ti"></div>
+    <div class="lb-btns">
+      <button id="lb-prev" aria-label="Previous">←</button>
+      <button id="lb-next" aria-label="Next">→</button>
+      <a id="lb-link" href="#" target="_blank" rel="noopener" hidden>Open in new tab</a>
+      <button id="lb-close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+
+
+<script src="projekty.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
