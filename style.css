@@ -43,6 +43,9 @@ body.edit .wall .t.drag{z-index:5;opacity:.85}
 .solo .t{width:100%}
 .ig svg{width:16px;height:16px;transform:translateY(3px)}
 nav [hidden]{display:none!important}
+.artvid{position:relative;padding:0}
+.artvid .tbc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:0;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.artvid video{display:block;width:100%;height:calc(100svh - var(--hh,64px));object-fit:cover;background:#fff}
 header{position:sticky;top:0;z-index:50;background:#fff}
 .mas{padding:0 0 6px}
 .blk{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}

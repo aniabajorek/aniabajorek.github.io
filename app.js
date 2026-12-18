@@ -56,7 +56,7 @@ const layout = force => {
   flush();
   const isWide = it => wideSet.has(items.indexOf(it));
   if (view === "art" && !proj) {
-    if (ART_TBC) { mas.innerHTML = '<p class="tbc">coming soon</p>'; return; }
+    if (ART_TBC) { mas.innerHTML = '<div class="artvid"><video src="video/woda.mp4" poster="thumbs/woda-poster.jpg" autoplay muted loop playsinline></video><p class="tbc">coming soon</p></div>'; document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); return; }
     flush();
     ART.forEach(p => { const k = c.reduce((m, x, j) => x.h < c[m].h ? j : m, 0); c[k].list.push({p}); c[k].h += 1 / (+p.r || 0.8) + 0.12; });
     html += `<div class="blk">${c.map(x => `<div class="col">${x.list.map(t => ptile(t.p)).join("")}</div>`).join("")}</div>`;
@@ -233,7 +233,7 @@ const route = () => {
   document.getElementById("nav-bio").classList.toggle("on", view === "bio");
   if (view === "art" && !proj && editing) setEdit(false);
   document.body.classList.toggle("art", view === "art");
-  document.getElementById("art-h").hidden = !(view === "art" && !proj);
+  document.getElementById("art-h").hidden = !(view === "art" && !proj) || ART_TBC;
   const ph = document.getElementById("ph-head"); ph.hidden = !proj;
   if (proj) { const p = ART.find(x => x.id === proj); ph.innerHTML = `<a href="#art">← projects</a><h1>${esc(p.title)}</h1>${p.text ? `<p>${esc(p.text)}</p>` : ""}`; }
   document.getElementById("nav-art").classList.toggle("on", view === "art");
