@@ -226,6 +226,7 @@ const route = () => {
   proj = h.startsWith("art-") && ART.some(p => p.id === h.slice(4)) ? h.slice(4) : null;
   view = h === "bio" ? "bio" : h === "contact" ? "contact" : h === "art" || proj ? "art" : "work";
   if ((view === "bio" || view === "contact") && editing) setEdit(false);
+  document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
   document.getElementById("contact-v").hidden = view !== "contact";
   document.getElementById("nav-contact").classList.toggle("on", view === "contact");
   document.getElementById("bio-v").hidden = view !== "bio";

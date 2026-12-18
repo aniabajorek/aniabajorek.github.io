@@ -44,6 +44,7 @@ body.edit .wall .t.drag{z-index:5;opacity:.85}
 .ig svg{width:16px;height:16px;transform:translateY(3px)}
 nav [hidden]{display:none!important}
 .artvid{position:relative;padding:0}
+#contact-v .bio{margin-top:18vh;min-height:40vh}
 .artvid .tbc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:0;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
 .artvid video{display:block;width:100%;height:calc(100svh - var(--hh,64px));object-fit:cover;background:#fff}
 header{position:sticky;top:0;z-index:50;background:#fff}
@@ -112,7 +113,8 @@ footer .wm{margin-top:40px;font-size:13px}
 .biov .cv dt{color:var(--dim)}
 .biov .cv dd{margin:0}
 .biov .cv .cvl{letter-spacing:-0.012em;margin:0 0 3px;font:400 15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:pre-wrap}
-.biov .bio p a{color:var(--ink);text-underline-offset:4px}
+.biov .bio p a{color:var(--ink);text-decoration:none;text-underline-offset:4px}
+.biov .bio p a:hover{text-decoration:underline}
 .biov .bio p{letter-spacing:-0.012em;color:var(--ink);font:400 16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 1em}
 dialog{border:0;padding:0;background:transparent;width:100%;max-width:min(1400px,96vw);color:var(--ink)}
 dialog::backdrop{background:light-dark(rgba(255,255,255,.97),rgba(10,10,10,.97))}
