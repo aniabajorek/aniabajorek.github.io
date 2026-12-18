@@ -224,10 +224,12 @@ document.getElementById("ed-copy").addEventListener("click", async e => {
 const route = () => {
   const h = location.hash.slice(1);
   proj = h.startsWith("art-") && ART.some(p => p.id === h.slice(4)) ? h.slice(4) : null;
-  view = h === "bio" ? "bio" : h === "art" || proj ? "art" : "work";
-  if (view === "bio" && editing) setEdit(false);
+  view = h === "bio" ? "bio" : h === "contact" ? "contact" : h === "art" || proj ? "art" : "work";
+  if ((view === "bio" || view === "contact") && editing) setEdit(false);
+  document.getElementById("contact-v").hidden = view !== "contact";
+  document.getElementById("nav-contact").classList.toggle("on", view === "contact");
   document.getElementById("bio-v").hidden = view !== "bio";
-  document.getElementById("mas").hidden = view === "bio";
+  document.getElementById("mas").hidden = view === "bio" || view === "contact";
   document.getElementById("nav-bio").classList.toggle("on", view === "bio");
   if (view === "art" && !proj && editing) setEdit(false);
   document.body.classList.toggle("art", view === "art");
@@ -244,7 +246,7 @@ document.getElementById("home").addEventListener("click", e => {
   history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0);
 });
 document.querySelectorAll("nav .f").forEach(b => b.addEventListener("click", () => {
-  if (view === "art" || view === "bio") { filter = b.dataset.f; history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); return; }
+  if (view === "art" || view === "bio" || view === "contact") { filter = b.dataset.f; history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); return; }
   filter = b.dataset.f; document.querySelectorAll("nav .f").forEach(x => x.classList.toggle("on", x === b)); layout(true);
 }));
 let rzW = innerWidth; addEventListener("resize", () => { if (proj && innerWidth !== rzW) { rzW = innerWidth; layout(true); } else layout(); });
@@ -255,8 +257,9 @@ let cur = 0;
 const VR = {"138330201":2.3407,"170956086":1.7778,"207103421":1.9722,"216638705":1.7778,"216643815":2.6962,"231055932":1.775,"231082670":2.3933,"236055157":1.7778,"255361025":1.7778,"279985952":1.7778,"285997322":1.7778,"286002671":1.7778,"292939176":1.7778,"317053881":1.7778,"369581893":2.3933,"864430621":1.775,"884371989":1.775,"956997255":1.775,"957047481":1.775,"1058548819":1.775,"1066294436":1.775,"1077943093":1.775,"1234369406":0.5634,"1234371884":0.5634,"1234374660":0.5634,"1234375431":0.5634};
 const show = i => {
   cur = i; const it = items[i], u = it.video || "";
-  const rr = (vmId(u) && VR[vmId(u)]) || (it.r < 1 ? it.r : 16/9);
-  media.style.aspectRatio = rr; media.style.width = rr < 1.7 ? "min(100%, calc(80vh * " + rr + "))" : ""; media.style.margin = "0 auto";
+  const isF = it.type === "foto" && !u;
+  const rr = (vmId(u) && VR[vmId(u)]) || (isF ? (it.r || 1.5) : (it.r < 1 ? it.r : 16/9));
+  media.style.aspectRatio = rr; media.style.width = (isF || rr < 1.7) ? "min(100%, calc(80vh * " + rr + "))" : ""; media.style.background = isF ? "transparent" : ""; media.style.margin = "0 auto";
   ti.innerHTML = `<b>${esc(it.artist)}</b> — ${esc(it.title).replace(/\n/g, " ")} <span>${esc(it.note || "")}</span>`;
   media.innerHTML = ""; link.hidden = !u; link.href = u || "#";
   if (ytId(u) || vmId(u)) {
@@ -264,7 +267,7 @@ const show = i => {
     f.src = ytId(u) ? "https://www.youtube.com/embed/" + ytId(u) + "?autoplay=1" : "https://player.vimeo.com/video/" + vmId(u) + "?autoplay=1";
     f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true; media.append(f);
   } else if (it.type === "foto") {
-    if (it.thumb || it.full) { const im = document.createElement("img"); im.src = it.full || it.thumb; im.alt = it.title; media.append(im); } else { const n = document.createElement("div"); n.className = "lb-note"; n.textContent = "Photo coming soon."; media.append(n); }
+    if (it.thumb || it.full) { const im = document.createElement("img"); im.onload = () => { const q = im.naturalWidth / im.naturalHeight; if (q && cur === i) { media.style.aspectRatio = q; media.style.width = "min(100%, calc(80vh * " + q + "))"; } }; im.onerror = () => { if (im.src.indexOf(it.thumb) < 0 && it.thumb) im.src = it.thumb; }; im.src = it.full || it.thumb; im.alt = it.title; media.append(im); } else { const n = document.createElement("div"); n.className = "lb-note"; n.textContent = "Photo coming soon."; media.append(n); }
   } else if (u && isFile(u)) {
     const v = document.createElement("video"); v.src = u; v.controls = true; v.autoplay = true; v.playsInline = true; v.poster = it.thumb; media.append(v);
   } else {
