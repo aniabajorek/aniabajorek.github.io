@@ -10,9 +10,15 @@ const mas = document.getElementById("mas");
 const ART = window.ART || [];
 const ART_TBC = true; // art: na razie "coming soon" zamiast projektów (zmień na false, żeby pokazać projekty)
 const ptile = p => `<button class="t proj" data-p="${esc(p.id)}" aria-label="${esc(p.title)}"><span class="pi" style="aspect-ratio:${+p.r || 0.8}"><img src="${esc(p.cover)}" alt="" loading="lazy"></span><span class="pc">${esc(p.title)}<span>${esc(p.year || "")}</span></span></button>`;
+const altOf = it => {
+  const t = (it.title || "").replace(/\n/g, " ");
+  if (it.type === "foto") return "Ania Bajorek, photography" + (t ? " – " + t : "");
+  const kind = {teledyski: "music video", reklamy: "commercial", kampanie: "social campaign"}[it.cat] || "film";
+  return "Ania Bajorek, director – " + it.artist + (t ? " " + t : "") + " (" + kind + ")";
+};
 const tile = (it, i, r) => `<button class="t" data-i="${i}" style="aspect-ratio:${+(r || it.r)}" aria-label="${esc(it.artist)}, ${esc(it.title.replace(/\n/g, " "))}" ${editing ? 'draggable="true"' : ''}>
   <span class="num">${order.indexOf(i) + 1}</span><span class="mv"><span data-mv="-1" title="Earlier">←</span><span data-mv="1" title="Later">→</span><span data-wd="1" title="Full width on/off">⤢</span></span>
-  ${it.thumb ? `<img src="${esc(it.thumb)}" alt="" ${i > 5 ? 'loading="lazy"' : ''}>` : `<span class="ph">photo</span>`}
+  ${it.thumb ? `<img src="${esc(it.thumb)}" alt="${esc(altOf(it))}" ${i > 5 ? 'loading="lazy"' : ''}>` : `<span class="ph">photo</span>`}
   ${it.type === "foto" && !it.title ? "" : `<span class="ov"><b>${esc(it.title).replace(/\n/g, "<br>")}</b><span>${esc(it.artist)}${it.note ? " · " + esc(it.note) : ""}</span></span>`}
 </button>`;
 let filter = "all", cols = 0, view = "work", proj = null, editing = false;
