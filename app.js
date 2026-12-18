@@ -146,7 +146,11 @@ document.getElementById("ed-copy").addEventListener("click", async e => {
 const route = () => {
   const h = location.hash.slice(1);
   proj = h.startsWith("art-") && ART.some(p => p.id === h.slice(4)) ? h.slice(4) : null;
-  view = h === "art" || proj ? "art" : "work";
+  view = h === "bio" ? "bio" : h === "art" || proj ? "art" : "work";
+  if (view === "bio" && editing) setEdit(false);
+  document.getElementById("bio-v").hidden = view !== "bio";
+  document.getElementById("mas").hidden = view === "bio";
+  document.getElementById("nav-bio").classList.toggle("on", view === "bio");
   if (view === "art" && !proj && editing) setEdit(false);
   document.body.classList.toggle("art", view === "art");
   document.getElementById("art-h").hidden = !(view === "art" && !proj);
@@ -157,8 +161,12 @@ const route = () => {
   layout(true);
 };
 addEventListener("hashchange", route);
+document.getElementById("home").addEventListener("click", e => {
+  e.preventDefault(); filter = "all";
+  history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0);
+});
 document.querySelectorAll("nav .f").forEach(b => b.addEventListener("click", () => {
-  if (view === "art") { filter = b.dataset.f; history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); return; }
+  if (view === "art" || view === "bio") { filter = b.dataset.f; history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); return; }
   filter = b.dataset.f; document.querySelectorAll("nav .f").forEach(x => x.classList.toggle("on", x === b)); layout(true);
 }));
 addEventListener("resize", () => layout());
