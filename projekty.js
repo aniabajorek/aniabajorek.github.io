@@ -24,7 +24,8 @@
 window.PROJEKTY = [
   /* cat: "teledyski", "reklamy", "kampanie", "foto" albo "art" (art = osobna podstrona).
      type: "video" albo "foto". Kolejność = kolejność w siatce. */
-  {cat:"teledyski", type:"video", artist:"Natalia Przybysz", title:"Ogień", thumb:"thumbs/ogien.jpg", r:2.39, wide:true, video:"https://vimeo.com/369581893"}, // pCloud: https://filedn.eu/liFl4DsfQDlb6Ula1NCBo4y/Natalia_Przybysz_OGIEN_1920x1080_BEZcenzury_online_ProResHQ-20Mbps_napisy_v2_handbrake.mp4
+  {cat:"teledyski", type:"video", artist:"Natalia Przybysz", title:"Ogień", thumb:"thumbs/ogien.jpg", r:2.39, wide:true, hideIn:["teledyski"], video:"https://vimeo.com/369581893"},
+  {cat:"teledyski", type:"video", artist:"Natalia Przybysz", title:"Ogień", thumb:"thumbs/ogien-trawa.jpg", r:2.39, wideIn:["teledyski"], hideInWork:true, video:"https://vimeo.com/369581893"}, // pCloud: https://filedn.eu/liFl4DsfQDlb6Ula1NCBo4y/Natalia_Przybysz_OGIEN_1920x1080_BEZcenzury_online_ProResHQ-20Mbps_napisy_v2_handbrake.mp4
   {cat:"teledyski", type:"video", artist:"Kalina", title:"Nawet jeśli", thumb:"thumbs/kalina.jpg", r:2.39, video:"https://vimeo.com/207103421"},
   {cat:"foto", type:"foto", artist:"photo", title:"Karolina", thumb:"thumbs/foto-portret.jpg", full:"photos/portret.jpg", r:0.7985},
   {cat:"foto", type:"foto", artist:"photo", title:"At teen", thumb:"thumbs/foto-tosia.jpg", full:"photos/tosia.jpg", r:0.7671},
