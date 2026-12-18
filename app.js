@@ -31,10 +31,12 @@ const tIdx = t => items.findIndex(it => it.thumb === t);
 const defWide = (it, k) => k === "work" ? !!it.wide : k.startsWith("art-") ? false : !!it.wide || (Array.isArray(it.wideIn) && it.wideIn.includes(k));
 const getOrder = k => { const src = (LOC[k] && LOC[k].order) || (BASE[k] && BASE[k].order) || []; const ids = src.map(tIdx).filter(i => i >= 0); return ids.concat(items.map((_, i) => i).filter(i => !ids.includes(i))); };
 const getWide = k => { const src = (LOC[k] && LOC[k].wide) || (BASE[k] && BASE[k].wide); return src ? new Set(src.map(tIdx).filter(i => i >= 0)) : new Set(items.map((_, i) => i).filter(i => defWide(items[i], k))); };
-const setSec = (k, order, wide) => { LOC[k] = {order: order.map(i => items[i].thumb), wide: [...wide].map(i => items[i].thumb)}; save(); };
+const setSec = (k, order, wide) => { const pos = (LOC[k] && LOC[k].pos) || (BASE[k] && BASE[k].pos); LOC[k] = {order: order.map(i => items[i].thumb), wide: [...wide].map(i => items[i].thumb)}; if (pos) LOC[k].pos = pos; save(); };
+const getPos = k => (LOC[k] && LOC[k].pos) || (BASE[k] && BASE[k].pos) || {};
+const setPos = (k, pos) => { const cur = LOC[k] || {order: order.map(i => items[i].thumb), wide: [...wideSet].map(i => items[i].thumb)}; cur.pos = pos; LOC[k] = cur; save(); };
 let order = getOrder("work"), wideSet = getWide("work");
 const layout = force => {
-  const n = innerWidth > 1000 ? 3 : innerWidth > 600 ? (filter === "foto" && view !== "art" ? 3 : 2) : 1;
+  const n = innerWidth > 1000 ? 3 : innerWidth > 600 ? ((filter === "foto" && view !== "art") || proj ? 3 : 2) : 1;
   if (!(view === "art" && !proj)) { const k = secKey(); order = getOrder(k); wideSet = getWide(k); }
   if (n === cols && !force) return; cols = n;
   let html = "", c = null, pend = [], wait = 0;
@@ -62,7 +64,62 @@ const layout = force => {
   }
   const seq = proj ? order.filter(i => items[i].project === proj) : order;
   const L = seq.filter(i => { const it = items[i]; if (Array.isArray(it.hideIn) && it.hideIn.includes(secKey())) return false; return proj || !(it.cat === "art" || (filter === "all" && it.hideInWork) || (filter !== "all" && it.cat !== filter && it.type !== filter)); });
-  if ((filter !== "all" || proj) && filter !== "foto" && n > 1) {
+  if (proj && (n > 1 || ((ART.find(x => x.id === proj) || {}).style === "wystawa"))) {
+    // projekt: rytm rzędów różnej wielkości (2 duże, 3 mniejsze, 1 pojedyncze na środku…)
+    const P = ART.find(x => x.id === proj) || {}, style = P.style || "rytm";
+    const W = i => tile(items[i], i).replace('class="t"', 'class="t full"');
+    const T = (i, g) => tile(items[i], i).replace('style="', `style="--r:${g};`);
+    const solo = (i, w) => `<div class="solo" style="width:min(${w}%, calc(80vh * ${+items[i].r}))">${tile(items[i], i)}</div>`;
+    html = "";
+    if (style === "ksiazka") { // jedno zdjęcie na raz, duże, z dużymi odstępami – jak książka
+      L.forEach(i => { html += isWide(items[i]) ? W(i) : `<div class="book">${solo(i, items[i].r < 1 ? 46 : 70)}</div>`; });
+      mas.innerHTML = html; return;
+    }
+    if (style === "dyptyki") { // pary obok siebie z oddechem
+      for (let q = 0; q < L.length; q += 2) { const pr = L.slice(q, q + 2); html += `<div class="dyp">${pr.map(i => `<div class="dc">${solo(i, 100)}</div>`).join("")}</div>`; }
+      mas.innerHTML = html; return;
+    }
+    if (style === "pasek") { // poziomy pasek przewijany w bok
+      html = `<div class="strip">${L.map(i => tile(items[i], i).replace('style="', `style="height:min(72vh,640px);width:auto;`)).join("")}</div>`;
+      mas.innerHTML = html; return;
+    }
+    if (style === "wystawa") { // jak ściana na wystawie (Tillmans): w pionie, różne wielkości, rozstrzelone, bez rzędów
+      const Wc = mas.clientWidth || innerWidth, pad = Wc * 0.04, gapY = innerHeight * 0.05;
+      const SZ = [0.45, 0.26, 0.56, 0.21, 0.38, 0.31, 0.52, 0.19, 0.42, 0.35], XP = [0.08, 0.78, 0.4, 0.96, 0.18, 0.6, 0.02, 0.88, 0.3, 0.7], GY = [1, 2.6, 0.4, 1.8, 3.2, 0.8, 2.2, 1.2];
+      const placed = []; let out = "";
+      L.forEach((i, q) => {
+        const it = items[i], r = +it.r;
+        let w = Math.min(0.92, (isWide(it) ? 0.7 : SZ[(q * 3 + 1) % SZ.length]) * (Wc < 700 ? 1.9 : 1)) * (Wc - 2 * pad);
+        if (w / r > innerHeight * 0.8) w = innerHeight * 0.8 * r;
+        let h = w / r, x = pad + XP[(q * 7) % XP.length] * (Wc - 2 * pad - w);
+        const sp = Wc >= 700 && getPos(secKey())[it.thumb];
+        if (sp) { x = sp[0] * Wc; w = sp[2] * Wc; h = w / r; const y0 = sp[1] * Wc; placed.push({x, y: y0, w, h}); out += tile(it, i).replace(' draggable="true"', "").replace('style="', `style="position:absolute;left:${x.toFixed(1)}px;top:${y0.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;`).replace('</button>', '<span class="rs"></span></button>'); return; }
+        let y = 0; placed.forEach(b => { if (x < b.x + b.w + Wc * 0.03 && b.x < x + w + Wc * 0.03) y = Math.max(y, b.y + b.h); });
+        const last = placed[placed.length - 1]; if (last) y = Math.max(y, last.y + last.h * 0.35);
+        y += gapY * GY[q % GY.length];
+        placed.push({x, y, w, h});
+        out += tile(it, i).replace(' draggable="true"', "").replace('style="', `style="position:absolute;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;`).replace('</button>', '<span class="rs"></span></button>');
+      });
+      const H = Math.max(0, ...placed.map(b => b.y + b.h)) + gapY * 2;
+      mas.innerHTML = `<div class="wall" style="height:${H.toFixed(0)}px">${out}</div>`; return;
+    }
+    if (style === "siatka") { // równa siatka kwadratów
+      html = `<div class="sq">${L.map(i => tile(items[i], i).replace('style="aspect-ratio:', 'style="--x:')).join("")}</div>`;
+      mas.innerHTML = html; return;
+    }
+    const PAT = n === 3 ? [2, 3, 1, 3] : [2, 1, 2];
+    const rest = L.slice(); let pi = 0;
+    while (rest.length) {
+      if (isWide(items[rest[0]])) { html += W(rest.shift()); continue; }
+      const k = PAT[pi++ % PAT.length], row = [];
+      while (row.length < k && rest.length && !isWide(items[rest[0]])) row.push(rest.shift());
+      if (row.length === 1) { const it = items[row[0]]; html += `<div class="solo" style="width:min(${n === 3 ? 60 : 78}%, calc(80vh * ${+it.r}))">${tile(it, row[0])}</div>`; }
+      else html += `<div class="jrow">${row.map(i => T(i, +items[i].r)).join("")}</div>`;
+    }
+    mas.innerHTML = html || '<p style="padding:40px var(--pad);color:var(--dim)">Coming soon.</p>';
+    return;
+  }
+  if (filter !== "all" && filter !== "foto" && !proj && n > 1) {
     const nonw = L.filter(i => !isWide(items[i])), units = [], taken = new Set();
     const PAT = n === 3 ? ["mos", "row2", "mosR", "row3", "row2"] : ["mos", "row2", "mosR", "row2"];
     let pi = 0;
@@ -125,6 +182,27 @@ mas.addEventListener("click", e => {
   if (editing) { const m = e.target.closest("[data-mv]"); if (m) { const vis = [...mas.querySelectorAll(".t")].map(x => +x.dataset.i).sort((a, b) => order.indexOf(a) - order.indexOf(b)); const k = vis.indexOf(i) + +m.dataset.mv; if (k >= 0 && k < vis.length) move(i, order.indexOf(vis[k])); } return; }
   show(i);
 });
+// swobodne przesuwanie i skalowanie zdjęć w projekcie o stylu "wystawa" (tryb edycji)
+let fd = null;
+mas.addEventListener("pointerdown", e => {
+  const t = e.target.closest(".wall .t"); if (!editing || !t || e.target.closest("[data-mv],[data-wd]")) return;
+  e.preventDefault(); const r = e.target.classList.contains("rs");
+  fd = {t, r, x0: e.clientX, y0: e.clientY, l: t.offsetLeft, tp: t.offsetTop, w: t.offsetWidth, ar: t.offsetWidth / t.offsetHeight, moved: false};
+  try { t.setPointerCapture(e.pointerId); } catch (er) {} t.classList.add("drag");
+});
+mas.addEventListener("pointermove", e => {
+  if (!fd) return; const dx = e.clientX - fd.x0, dy = e.clientY - fd.y0; if (Math.abs(dx) + Math.abs(dy) > 3) fd.moved = true;
+  if (fd.r) { const w = Math.max(60, fd.w + dx); fd.t.style.width = w + "px"; fd.t.style.height = (w / fd.ar) + "px"; }
+  else { fd.t.style.left = Math.max(0, fd.l + dx) + "px"; fd.t.style.top = Math.max(0, fd.tp + dy) + "px"; }
+});
+const endFd = () => {
+  if (!fd) return; const t = fd.t, moved = fd.moved; t.classList.remove("drag"); fd = null; if (!moved) return;
+  const wall = mas.querySelector(".wall"), Wc = wall.clientWidth, pos = {};
+  wall.querySelectorAll(".t").forEach(x => { pos[items[+x.dataset.i].thumb] = [+(x.offsetLeft / Wc).toFixed(4), +(x.offsetTop / Wc).toFixed(4), +(x.offsetWidth / Wc).toFixed(4)]; });
+  setPos(secKey(), pos); layout(true);
+};
+mas.addEventListener("pointerup", endFd); mas.addEventListener("pointercancel", endFd);
+mas.addEventListener("click", e => { if (editing && e.target.closest(".wall .t")) e.stopImmediatePropagation(); }, true);
 let dragI = null;
 mas.addEventListener("dragstart", e => { const t = e.target.closest(".t"); if (!t) return; dragI = +t.dataset.i; t.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", "x"); } catch (er) {} });
 mas.addEventListener("dragend", () => { dragI = null; mas.querySelectorAll(".drag,.tgt-a,.tgt-b").forEach(x => x.classList.remove("drag", "tgt-a", "tgt-b")); });
@@ -155,7 +233,7 @@ const route = () => {
   document.body.classList.toggle("art", view === "art");
   document.getElementById("art-h").hidden = !(view === "art" && !proj);
   const ph = document.getElementById("ph-head"); ph.hidden = !proj;
-  if (proj) { const p = ART.find(x => x.id === proj); ph.innerHTML = `<a href="#art">← art</a><h1>${esc(p.title)}</h1>${p.text ? `<p>${esc(p.text)}</p>` : ""}`; }
+  if (proj) { const p = ART.find(x => x.id === proj); ph.innerHTML = `<a href="#art">← projects</a><h1>${esc(p.title)}</h1>${p.text ? `<p>${esc(p.text)}</p>` : ""}`; }
   document.getElementById("nav-art").classList.toggle("on", view === "art");
   document.querySelectorAll("nav .f").forEach(x => x.classList.toggle("on", view === "work" && x.dataset.f === filter));
   layout(true);
@@ -169,7 +247,7 @@ document.querySelectorAll("nav .f").forEach(b => b.addEventListener("click", () 
   if (view === "art" || view === "bio") { filter = b.dataset.f; history.pushState(null, "", location.pathname + location.search); route(); scrollTo(0, 0); return; }
   filter = b.dataset.f; document.querySelectorAll("nav .f").forEach(x => x.classList.toggle("on", x === b)); layout(true);
 }));
-addEventListener("resize", () => layout());
+let rzW = innerWidth; addEventListener("resize", () => { if (proj && innerWidth !== rzW) { rzW = innerWidth; layout(true); } else layout(); });
 
 const lb = document.getElementById("lb"), media = document.getElementById("lb-media"), link = document.getElementById("lb-link"), ti = document.getElementById("lb-ti");
 let cur = 0;

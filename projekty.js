@@ -96,6 +96,9 @@ window.PROJEKTY = [
   {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-morawicki-1.jpg", full:"photos/foto-morawicki-1.jpg", r:1.5509, hideInWork:true},
   {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-morawicki-3.jpg", full:"photos/foto-morawicki-3.jpg", r:1.5, hideInWork:true},
   {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-kwiatkowski-1014.jpg", full:"photos/foto-kwiatkowski-1014.jpg", r:0.7929, hideInWork:true},
+  {cat:"foto", type:"foto", artist:"photo", title:"The Crystals\nPrzekrój", thumb:"thumbs/foto-crystals.jpg", full:"photos/foto-crystals.jpg", r:0.6633, hideInWork:true},
+  {cat:"foto", type:"foto", artist:"photo", title:"Handsome Furs\nPrzekrój", thumb:"thumbs/foto-handsome-furs.jpg", full:"photos/foto-handsome-furs.jpg", r:1.5246, hideInWork:true},
+  {cat:"foto", type:"foto", artist:"photo", title:"", thumb:"thumbs/foto-natalia-2015.jpg", full:"photos/foto-natalia-2015.jpg", r:0.6661, hideInWork:true},
   {cat:"kampanie",  type:"video", artist:"HFPC", title:"Dołóż swoje 1,5%", thumb:"thumbs/hfpc.jpg", r:9/16, video:"https://filedn.eu/liFl4DsfQDlb6Ula1NCBo4y/HFPC-film1-9x16.mp4"},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-01.jpg", full:"photos/zodrak-01.jpg", r:0.7822},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-02.jpg", full:"photos/zodrak-02.jpg", r:0.7994},
@@ -115,14 +118,41 @@ window.PROJEKTY = [
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-16.jpg", full:"photos/zodrak-16.jpg", r:1.221},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-17.jpg", full:"photos/zodrak-17.jpg", r:1.2146},
   {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-18.jpg", full:"photos/zodrak-18.jpg", r:1.2265},
-  {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-19.jpg", full:"photos/zodrak-19.jpg", r:1.2392}
+  {cat:"art", type:"foto", project:"zodrak", artist:"Zodrak", title:"", thumb:"thumbs/zodrak-19.jpg", full:"photos/zodrak-19.jpg", r:1.2392},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-01.jpg", full:"photos/pocket-01.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-02.jpg", full:"photos/pocket-02.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-03.jpg", full:"photos/pocket-03.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-04.jpg", full:"photos/pocket-04.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-05.jpg", full:"photos/pocket-05.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-06.jpg", full:"photos/pocket-06.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-07.jpg", full:"photos/pocket-07.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-08.jpg", full:"photos/pocket-08.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-09.jpg", full:"photos/pocket-09.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-10.jpg", full:"photos/pocket-10.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-11.jpg", full:"photos/pocket-11.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-12.jpg", full:"photos/pocket-12.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-13.jpg", full:"photos/pocket-13.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-14.jpg", full:"photos/pocket-14.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-15.jpg", full:"photos/pocket-15.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-16.jpg", full:"photos/pocket-16.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-17.jpg", full:"photos/pocket-17.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-18.jpg", full:"photos/pocket-18.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-19.jpg", full:"photos/pocket-19.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-20.jpg", full:"photos/pocket-20.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-21.jpg", full:"photos/pocket-21.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-22.jpg", full:"photos/pocket-22.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-23.jpg", full:"photos/pocket-23.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-24.jpg", full:"photos/pocket-24.jpg", r:0.75},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-25.jpg", full:"photos/pocket-25.jpg", r:0.7416},
+  {cat:"art", type:"foto", project:"pocket", artist:"Pocket pieces", title:"", thumb:"thumbs/pocket-26.jpg", full:"photos/pocket-26.jpg", r:0.75}
 ];
 /* PROJEKTY ART: osobne podstrony z galeriami.
    id: krótka nazwa do adresu (#art-zodrak), cover: okładka, r: proporcje okładki,
    text: opis pod tytułem (opcjonalnie). Zdjęcia/filmy projektu to pozycje z listy wyżej
    z polem project:"<id>" (cat:"art" = tylko w projekcie, inne cat = też w work). */
 window.ART = [
-  {id:"zodrak", title:"Zodrak", year:"", text:"", cover:"thumbs/zodrak-05.jpg", r:0.7794}
+  {id:"pocket", style:"wystawa", title:"Pocket pieces", year:"", text:"", cover:"thumbs/pocket-02.jpg", r:0.75}
+  // Zodrak tymczasowo ukryty: {id:"zodrak", title:"Zodrak", year:"", text:"", cover:"thumbs/zodrak-05.jpg", r:0.7794}
 ];
 /* UKŁAD SEKCJI: osobna kolejność i duże kafelki dla każdej zakładki.
    Klucze: work, teledyski, reklamy, kampanie, foto, art-<id>.

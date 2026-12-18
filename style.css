@@ -5,9 +5,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Libre Caslon 
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:22px var(--pad)}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding:22px var(--pad)}
 .name{font:500 26px/1 Antonio,'Arial Narrow',sans-serif;text-decoration:none;letter-spacing:.01em}
-nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap}
+nav{display:flex;align-items:baseline;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap}
 nav a,nav .f{background:none;border:0;color:var(--ink);cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;padding:10px 0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 nav .on{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 .ig{width:36px;justify-content:center}
@@ -19,7 +19,29 @@ nav .on{text-decoration:underline;text-underline-offset:5px;text-decoration-thic
   nav a,nav .f{white-space:nowrap;flex:none}
   .soc{flex:none}
 }
-.ig svg{width:16px;height:16px}
+.solo{margin:0 auto 6px}
+.book{padding:6vh 0}
+.book .solo{margin:0 auto}
+.dyp{display:flex;gap:4vw;padding:5vh 6vw;align-items:center}
+.dc{flex:1 1 0;display:flex;justify-content:center}
+.dc .solo{margin:0}
+.strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px}
+.strip .t{flex:none;scroll-snap-align:start}
+.wall{position:relative}
+.wall .t{flex:none;background:none}
+.wall .t img{object-fit:contain}
+.wall .t:hover img{transform:none}
+.wall .rs{display:none}
+body.edit .wall .t{cursor:move;touch-action:none;outline:1px dashed rgba(0,0,0,.35)}
+body.edit .wall .rs{display:block;position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;background:#111;border:2px solid #fff;cursor:nwse-resize;z-index:2}
+body.edit .wall .t.drag{z-index:5;opacity:.85}
+.sq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sq .t{aspect-ratio:1}
+.sq .t{background:var(--bg)}
+.sq .t img{object-fit:contain}
+@media (max-width:700px){.dyp{flex-direction:column;padding:2vh 0}.sq{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .t{height:60vh!important}}
+.solo .t{width:100%}
+.ig svg{width:16px;height:16px;transform:translateY(3px)}
 nav [hidden]{display:none!important}
 .mas{padding:0 0 6px}
 .blk{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
@@ -78,8 +100,15 @@ footer p{margin:0;color:var(--dim)}
 footer p a{color:var(--ink)}
 footer .wm{margin-top:40px;font-size:13px}
 .biov{padding:8px var(--pad) 40px}
+.biov .bio,.biov .cv{transform:scaleX(.9);transform-origin:0 0}
 .biov .bio{max-width:680px}
-.biov .bio p{color:var(--ink);font:400 16px/1.65 "Libre Caslon Text",Georgia,serif;margin:0 0 1em}
+.biov .cv{max-width:680px;margin-top:36px}
+.biov .cv h2{font:500 15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-0.012em;margin:28px 0 8px}
+.biov .cv dl{display:grid;grid-template-columns:5.5em 1fr;gap:4px 14px;margin:0;font:400 15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.biov .cv dt{color:var(--dim)}
+.biov .cv dd{margin:0}
+.biov .cv .cvl{letter-spacing:-0.012em;margin:0 0 3px;font:400 15px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:pre-wrap}
+.biov .bio p{letter-spacing:-0.012em;color:var(--ink);font:400 16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 1em}
 dialog{border:0;padding:0;background:transparent;width:100%;max-width:min(1400px,96vw);color:var(--ink)}
 dialog::backdrop{background:light-dark(rgba(255,255,255,.97),rgba(10,10,10,.97))}
 .lb-media{position:relative;aspect-ratio:16/9;max-height:80vh;background:#000;display:grid;place-items:center;overflow:hidden}
