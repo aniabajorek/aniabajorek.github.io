@@ -275,7 +275,7 @@ const show = i => {
     const im = document.createElement("img"); im.src = it.thumb; im.alt = ""; media.append(im);
     const n = document.createElement("div"); n.className = "lb-note"; n.textContent = "Video coming soon."; media.append(n);
   }
-  if (!lb.open) lb.showModal();
+  if (!lb.open) { lb.showModal(); lb.focus(); }
 };
 const vis = () => [...mas.querySelectorAll(".t")].map(t => +t.dataset.i).sort((a, b) => a - b);
 const step = d => { const v = vis(); show(v[(v.indexOf(cur) + d + v.length) % v.length]); };

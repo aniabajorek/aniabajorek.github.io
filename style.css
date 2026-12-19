@@ -4,6 +4,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Libre Caslon Text',Georgia,serif;overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+dialog:focus,dialog:focus-visible{outline:none}
+@media (hover:none){.lb-btns button:focus,.lb-btns a:focus{outline:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* sans font: Neue Haas Unica look */
