@@ -36,7 +36,7 @@ const getPos = k => (LOC[k] && LOC[k].pos) || (BASE[k] && BASE[k].pos) || {};
 const setPos = (k, pos) => { const cur = LOC[k] || {order: order.map(i => items[i].thumb), wide: [...wideSet].map(i => items[i].thumb)}; cur.pos = pos; LOC[k] = cur; save(); };
 let order = getOrder("work"), wideSet = getWide("work");
 const layout = force => {
-  const n = innerWidth > 1000 ? 3 : innerWidth > 600 ? ((filter === "foto" && view !== "art") || proj ? 3 : 2) : 1;
+  const n = innerWidth > 1000 ? 3 : innerWidth > 600 ? ((filter === "foto" && view !== "art") || proj ? 3 : 2) : ((view === "work" && !proj && (filter === "all" || filter === "foto")) ? 2 : 1);
   if (!(view === "art" && !proj)) { const k = secKey(); order = getOrder(k); wideSet = getWide(k); }
   if (n === cols && !force) return; cols = n;
   let html = "", c = null, pend = [], wait = 0;
