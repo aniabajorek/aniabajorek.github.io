@@ -319,7 +319,7 @@ const tick=t=>{requestAnimationFrame(tick);if(H.hidden||document.hidden)return;
  if(prepped&&t>=next&&!busy){busy=true;F[k^1].firstChild._p.then(()=>{swap();prepped=false;busy=false;next=performance.now()+STEP;});}};
 const vis=()=>{const h=location.hash.replace("#","");const f=document.querySelector("nav .f.on");H.hidden=!!h||!!(f&&f.dataset.f!=="all");document.body.classList.toggle("home-solo",!H.hidden);
  document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px")};
-addEventListener("hashchange",vis);document.addEventListener("click",()=>setTimeout(vis,0));vis();
+addEventListener("hashchange",vis);addEventListener("resize",vis);document.addEventListener("click",()=>setTimeout(vis,0));vis();
 
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){const w=setInterval(()=>{if(prep()){F[k^1].firstChild._p.then(swap);clearInterval(w)}},200)}else requestAnimationFrame(tick);})();
 }
