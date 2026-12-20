@@ -5,6 +5,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Libre Caslon 
 a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 dialog:focus,dialog:focus-visible{outline:none}
+@media (max-width:700px){:root{--lbh:64svh}}
 @media (hover:none){.lb-btns button:focus,.lb-btns a:focus{outline:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -16,6 +17,12 @@ nav .f,nav a.pg{font-family:"Neue Haas Unica","neue-haas-unica","Helvetica Neue"
 .ov b{font-family:"Neue Haas Unica","neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important;font-size:clamp(17px,1.6vw,22px)!important;letter-spacing:0}
 .ph,.ph-head h1,.num,footer h2,.edbar button{font-family:"Neue Haas Unica","neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important}
 @media (max-width:700px){nav .f,nav a.pg{font-size:15px!important;min-height:30px!important;padding:3px 0!important}nav a,nav .soc a{min-height:30px!important;padding-top:3px!important;padding-bottom:3px!important}nav{align-items:center}}
+
+#hero{position:relative;height:calc(100svh - var(--hh,64px));overflow:hidden;background:#fff;margin-bottom:6px;cursor:pointer}
+#hero[hidden]{display:none}
+#hero .hf{position:absolute;inset:0;opacity:0}
+#hero .hf.on{opacity:1}
+#hero img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;backface-visibility:hidden}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding:22px var(--pad)}
 .name{font:500 26px/1 Antonio,'Arial Narrow',sans-serif;text-decoration:none;letter-spacing:.01em}
 nav{display:flex;align-items:baseline;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap}
@@ -128,7 +135,7 @@ footer .wm{margin-top:40px;font-size:13px}
 .biov .bio p{letter-spacing:-0.012em;color:var(--ink);font:400 16px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;margin:0 0 1em}
 dialog{border:0;padding:0;background:transparent;width:100%;max-width:min(1400px,96vw);color:var(--ink)}
 dialog::backdrop{background:light-dark(rgba(255,255,255,.97),rgba(10,10,10,.97))}
-.lb-media{position:relative;aspect-ratio:16/9;max-height:80vh;background:#000;display:grid;place-items:center;overflow:hidden}
+.lb-media{position:relative;aspect-ratio:16/9;max-height:var(--lbh,80vh);background:#000;display:grid;place-items:center;overflow:hidden}
 .lb-media iframe,.lb-media video{width:100%;height:100%;border:0;background:#000}
 .lb-media img{width:100%;height:100%;object-fit:contain}
 .lb-note{position:absolute;inset:auto 0 0 0;padding:14px 18px;background:rgba(0,0,0,.6);color:#fff;font-size:13px}
