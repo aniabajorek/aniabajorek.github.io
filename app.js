@@ -288,6 +288,16 @@ document.addEventListener("keydown", e => { if (!lb.open) return; if (e.key === 
 route();
 document.getElementById("y").textContent = new Date().getFullYear();
 
+/* ==== ruchome kafelki: krótkie pętle z teledysków grają cały czas, gdy kafelek jest widoczny (tylko komputer) ==== */
+const LOOPS = {"thumbs/ogien.jpg":"video/loops/ogien.mp4","thumbs/ogien-trawa.jpg":"video/loops/ogien-trawa.mp4","thumbs/miod.jpg":"video/loops/miod.mp4","thumbs/swiatlo.jpg":"video/loops/swiatlo.mp4","thumbs/kalina.jpg":"video/loops/kalina.mp4","thumbs/niebo.jpg":"video/loops/niebo.mp4"};
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => { const v = en.target.querySelector("video.lp"); if (!v) return;
+    if (en.isIntersecting && !editing) { const p = v.play(); if (p) p.then(() => v.classList.add("on")).catch(() => {}); } else v.pause(); }), {threshold: 0.15});
+  const attach = () => { mas.querySelectorAll(".t").forEach(t => { const it = items[+t.dataset.i]; const src = it && LOOPS[it.thumb]; if (!src || t.querySelector("video.lp")) return;
+    const v = document.createElement("video"); v.className = "lp"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.src = src; t.insertBefore(v, t.querySelector(".ov")); io.observe(t); }); };
+  new MutationObserver(attach).observe(mas, {childList: true}); attach();
+}
+
 /* ==== SLIDESHOW na stronie głównej: true = włączony, false = wyłączony ==== */
 const SLIDESHOW = true;
 if (SLIDESHOW) (()=>{const H=document.getElementById("hero");if(!H)return;
