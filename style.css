@@ -20,6 +20,8 @@ nav .f,nav a.pg{font-family:"Neue Haas Unica","neue-haas-unica","Helvetica Neue"
 
 #hero{position:relative;height:calc(100svh - var(--hh,64px));overflow:hidden;background:#fff;margin-bottom:6px;cursor:pointer}
 #hero[hidden]{display:none}
+body.home-solo #mas,body.home-solo footer{display:none}
+body.home-solo #hero{margin-bottom:0;cursor:default}
 #hero .hf{position:absolute;inset:0;opacity:0;z-index:0;transition:opacity 160ms ease-out}
 #hero .hf.prev{opacity:1;z-index:1;transition:none}
 #hero .hf.on{opacity:1;z-index:2}
