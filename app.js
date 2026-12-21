@@ -298,6 +298,14 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches && "IntersectionObs
   new MutationObserver(attach).observe(mas, {childList: true}); attach();
 }
 
+/* ==== płynne pojawianie się kafelków (zakładka photo i pozostałe) ==== */
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const rio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const t = en.target; const d = Math.min(240, (t.getBoundingClientRect().left / innerWidth) * 260); t.style.transitionDelay = d.toFixed(0) + "ms"; t.classList.add("in"); rio.unobserve(t); setTimeout(() => { t.style.transitionDelay = ""; }, 1200); } }), {rootMargin: "0px 0px -6% 0px", threshold: 0.05});
+  const prepT = () => { mas.querySelectorAll(".t:not(.rv)").forEach(t => { t.classList.add("rv"); rio.observe(t);
+    const im = t.querySelector("img"); if (im && !im.classList.contains("fi")) { if (im.complete && im.naturalWidth) im.classList.add("fi", "ld"); else { im.classList.add("fi"); const ok = () => im.classList.add("ld"); im.addEventListener("load", ok, {once: true}); im.addEventListener("error", ok, {once: true}); } } }); };
+  new MutationObserver(prepT).observe(mas, {childList: true, subtree: true}); prepT();
+}
+
 /* ==== SLIDESHOW na stronie głównej: true = włączony, false = wyłączony ==== */
 const SLIDESHOW = true;
 if (SLIDESHOW) (()=>{const H=document.getElementById("hero");if(!H)return;
